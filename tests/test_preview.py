@@ -75,3 +75,11 @@ class PreviewTests(unittest.TestCase):
         result = build_request(None, "UTC", once=True, now=NOW)
         self.assertNotIn("RRULE", result["request"]["schedule"])
         self.assertEqual(len(result["preview"]), 1)
+
+    def test_evening_ping_rolls_over_to_two_am(self):
+        result = build_request("2026-01-05T16:00", "Asia/Singapore", now=NOW)
+        self.assertEqual(result["preview"], [
+            "2026-01-05T16:00+08:00",
+            "2026-01-05T21:00+08:00",
+            "2026-01-06T02:00+08:00",
+        ])

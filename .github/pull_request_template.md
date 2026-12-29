@@ -1,10 +1,11 @@
-## What changed?
+## What changed and why?
 
-Describe the user-visible change and link any related issue.
+<!-- For a timing fix, include the time zone and the old and new run times. -->
 
-## Verification
+## How did you test it?
 
-- [ ] I ran the tests and described any manual checks below.
+<!-- Paste the command or describe the steps someone else can repeat. -->
+
 - [ ] I checked that previews and status requests do not start tasks.
 - [ ] I updated both guides if setup or behavior changed.
 - [ ] I removed account identifiers, credentials and personal data.

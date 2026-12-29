@@ -1,6 +1,6 @@
 # Contributing to Five Hour Ping
 
-A good change makes the first run easier to understand or the next run easier to predict.
+If you’re fixing a timing bug, start with a failing test. Include the local date, time zone and the next ping you expected.
 
 ## Try it locally
 
@@ -22,6 +22,10 @@ Open `docs/preview.html` locally to check the interactive demo. The tests, demo 
 | Time calculations | [Python helper](skills/five-hour-ping/scripts/preview.py), [interactive preview](docs/preview.html) and [tests](tests/) |
 | Setup or compatibility | [English guide](README.md) and [Chinese guide](README.zh-CN.md) |
 | Packaging | [Builder](scripts/package.py) and [release workflow](.github/workflows/package.yml) |
+
+## Commits
+
+Keep a fix and its regression test together. Give unrelated changes their own commits. Use the subject to say what changed, for example `Skip the repeated hour when clocks go back`. Put the reason in the body if the diff needs context.
 
 ## Before a pull request
 

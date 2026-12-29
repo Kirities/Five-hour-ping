@@ -1,0 +1,35 @@
+name: Package skill
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (vX.Y.Z)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Validate tag
+        run: '[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - name: Test and archive
+        run: |
+          python3 -B -m unittest discover -s tests -v
+          git archive --format=zip --output=five-hour-ping.zip HEAD:skills five-hour-ping
+          unzip -t five-hour-ping.zip
+          sha256sum five-hour-ping.zip > SHA256SUMS
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" five-hour-ping.zip SHA256SUMS

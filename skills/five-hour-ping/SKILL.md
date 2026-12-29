@@ -7,14 +7,14 @@ description: Set up or manage Five Hour Ping when a user wants an automatic ping
 
 ## Start in one interaction
 
-When the user chooses the start prompt, asks to enable automatic pings, or asks to install and start the skill, finish setup in that turn. Do not require another message, a test run or a choice of start time. Use the user's language for the receipt.
+When the user chooses the start prompt, asks to enable automatic pings, or asks to install and start the skill, finish setup in that turn. Do not require another message, a test run or a choice of start time. Reply in the user's language.
 
 A file import, a request to install only, an update, a preview, or a status question does not authorize a recurring task. Never schedule anything in response to a scheduled ping itself.
 
 1. **Check existing tasks.** Use the native scheduler's private lookup, such as `automations.peek`. Match the title Five Hour Ping, five-hour cadence and ping-only purpose. Accept equivalent wording in any language, including version 1.0. Skip one-time tests. If an active task matches, report its next run and stop. If a matching task is paused and the user wants to start, resume it without changing its timing. Do not overwrite an unrelated task. Resolve conflicting candidates before writing. If lookup fails or a previous creation result is unknown, verify before retrying.
 2. **Choose the start.** Use the account's IANA time zone and current time. For a new task with no specific start, truncate the current time to the minute and add two minutes. Avoid ambiguous local times near daylight saving transitions. Do not assume the server's time zone. If the user specifies the first run or next reset, use that instant. If they give the previous window's start, add five hours. Ask only for genuinely missing or ambiguous information.
 3. **Schedule one task.** Use the native scheduler in the current account. Use the request below with `automations.create` or its equivalent. Do not substitute an external API call for a subscription request. If the user requires a specific model or product the scheduler cannot target, explain that limitation before proceeding.
-4. **Check the response.** Confirm the saved recurrence, enabled state and next run. Report the next local time and include the task card or link when available. Tell the user they need no further messages. Briefly mention that the task runs overnight, may use allowance or send notifications, and cannot guarantee a usage reset. Do not show raw configuration unless asked.
+4. **Check the response.** Confirm the saved recurrence, enabled state and next run. Give the next run in local time, including the day if it falls after midnight. For example, “You’re all set. The next ping is tomorrow at 2 AM.” Include the task card or link when available. Briefly mention that the task runs overnight, may use allowance or send notifications, and cannot guarantee a usage reset. Do not show raw configuration unless asked.
 
 ## Scheduler request
 

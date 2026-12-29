@@ -11,9 +11,9 @@ When the user chooses the start prompt, asks to enable automatic pings, or asks 
 
 A file import, a request to install only, an update, a preview, or a status question does not authorize a recurring task. Never schedule anything in response to a scheduled ping itself.
 
-1. **Check existing tasks.** Use the native scheduler's private lookup, such as `automations.peek`. Match the title Five Hour Ping, five-hour cadence and ping-only purpose. Accept equivalent wording in any language, including version 1.0. Skip one-time tests. If an active task matches, report its next run and stop. If a matching task is paused and the user wants to start, resume it without changing its timing. Do not overwrite an unrelated task. Resolve conflicting candidates before writing. If lookup fails or a previous creation result is unknown, verify before retrying.
-2. **Choose the start.** Use the account's IANA time zone and current time. For a new task with no specific start, truncate the current time to the minute and add two minutes. Avoid ambiguous local times near daylight saving transitions. Do not assume the server's time zone. If the user specifies the first run or next reset, use that instant. If they give the previous window's start, add five hours. Ask only for genuinely missing or ambiguous information.
-3. **Schedule one task.** Use the native scheduler in the current account. Use the request below with `automations.create` or its equivalent. Do not substitute an external API call for a subscription request. If the user requires a specific model or product the scheduler cannot target, explain that limitation before proceeding.
+1. **Check existing tasks.** Use the native scheduler's private lookup, such as `automations.peek`. Match the title Five Hour Ping, five-hour cadence and ping-only purpose (with or without a timestamp). Accept equivalent wording in any language, including version 1.0. Skip one-time tests. If an active task matches, report its next run and stop unless the user explicitly requested a timing change. In that case update the existing task. If a matching task is paused and the user wants to start, resume it without changing its timing. Do not overwrite an unrelated task. Resolve conflicting candidates before writing. If lookup fails or a previous creation result is unknown, verify before retrying.
+2. **Choose the start.** Use the account's IANA time zone and current time. For a new task with no specific start, truncate the current time to the minute and add two minutes. Avoid ambiguous local times near daylight saving transitions. Do not assume the server's time zone. Honor an explicit first run exactly. If the user wants to start after a known upcoming reset, add five minutes to the reset time once to allow for early starts. Keep subsequent runs five hours apart. Never infer a reset time from remaining percentages, a ping, or the host clock. If the user gives the previous window's start, add five hours to estimate the reset and label it as an estimate. Ask only for genuinely missing or ambiguous information.
+3. **Schedule one task.** Use the native scheduler in the current account. For a Codex allowance, use a Codex task with the same subscription. Do not silently switch to ordinary ChatGPT text or assume a particular model ran. Use the request below with `automations.create` or its equivalent. Do not substitute an external API call for a subscription request. If the user requires a specific model or product the scheduler cannot target, explain that limitation before proceeding.
 4. **Check the response.** Confirm the saved recurrence, enabled state and next run. Give the next run in local time, including the day if it falls after midnight. For example, “You’re all set. The next ping is tomorrow at 2 AM.” Include the task card or link when available. Briefly mention that the task runs overnight, may use allowance or send notifications, and cannot guarantee a usage reset. Do not show raw configuration unless asked.
 
 ## Scheduler request
@@ -23,7 +23,7 @@ A file import, a request to install only, an update, a preview, or a status ques
 - Set `default_timezone` to the user's IANA zone. Prefer `thread_mode=existing_chat` when supported.
 - Use this exact task prompt, with no skill invocation or scheduling instructions.
 
-> Reply only with the lowercase word ping. Do not use tools, read files, create tasks or add explanations.
+> Read UTC once with the clock tool and reply only with ping HH:MM UTC. If unavailable, reply only ping. No other tools or actions.
 
 Use local time in the schedule. Replace both placeholders before submission.
 
@@ -34,7 +34,7 @@ RRULE:FREQ=HOURLY;INTERVAL=5
 END:VEVENT
 ```
 
-The optional offline helper builds the same request and previews its first three occurrences. Run it from the skill directory with the user's zone. Add `--start YYYY-MM-DDTHH:MM` for a custom start or `--once` for a one-time test. Submit only the `request` object when creating a task. Never submit a preview.
+The optional offline helper builds the same request and previews its first three occurrences. Run it from the skill directory with the user's zone. Add `--start YYYY-MM-DDTHH:MM` for a custom start, `--reset YYYY-MM-DDTHH:MM` for a known upcoming reset (mutually exclusive with `--start`), or `--once` for a one-time test. Submit only the `request` object when creating a task. Never submit a preview.
 
 ```sh
 python3 scripts/preview.py --zone Asia/Singapore

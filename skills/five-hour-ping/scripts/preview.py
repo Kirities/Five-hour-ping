@@ -6,7 +6,8 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 UTC = timezone.utc
-PROMPT = "Reply only with the lowercase word ping. Do not use tools, read files, create tasks or add explanations."
+RESET_MARGIN = timedelta(minutes=5)
+PROMPT = "Read UTC once with the clock tool and reply only with ping HH:MM UTC. If unavailable, reply only ping. No other tools or actions."
 
 
 def resolve_start(start: str, tz: ZoneInfo) -> datetime:
@@ -22,14 +23,22 @@ def resolve_start(start: str, tz: ZoneInfo) -> datetime:
     return valid[0]
 
 
-def build_request(start, zone, once=False, now=None):
+def build_request(start, zone, once=False, now=None, *, reset=None):
     if not re.fullmatch(r"[A-Za-z0-9_+/-]+", zone):
         raise ValueError("Use an IANA time zone name.")
     tz = ZoneInfo(zone)
     now = now or datetime.now(UTC)
+    if reset is not None and start is not None:
+        raise ValueError("Choose either a first run or a reset time.")
     if start is None:
-        # Leave at least a minute for the scheduler to save the request.
-        first = now.astimezone(UTC).replace(second=0, microsecond=0) + timedelta(minutes=2)
+        if reset is None:
+            first = now.astimezone(UTC).replace(second=0, microsecond=0) + timedelta(minutes=2)
+        else:
+            anchor = resolve_start(reset, tz)
+            if anchor < now:
+                raise ValueError("The reset time is in the past.")
+            # Native tasks can start a few minutes ahead of the scheduled time.
+            first = anchor + RESET_MARGIN
         # A TZID plus a local time cannot distinguish both halves of a fold.
         local = first.astimezone(tz)
         while local.replace(fold=0).utcoffset() != local.replace(fold=1).utcoffset():
@@ -68,12 +77,14 @@ def build_request(start, zone, once=False, now=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--start", metavar="YYYY-MM-DDTHH:MM", help="Default: start shortly")
+    timing = parser.add_mutually_exclusive_group()
+    timing.add_argument("--reset", metavar="YYYY-MM-DDTHH:MM", help="Start five minutes after a known reset")
+    timing.add_argument("--start", metavar="YYYY-MM-DDTHH:MM", help="Default: start shortly")
     parser.add_argument("--zone", required=True, help="IANA time zone, e.g. Asia/Shanghai")
     parser.add_argument("--once", action="store_true", help="Generate a one-off test")
     args = parser.parse_args()
     try:
-        result = build_request(args.start, args.zone, args.once)
+        result = build_request(args.start, args.zone, args.once, reset=args.reset)
     except (ValueError, ZoneInfoNotFoundError, OverflowError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False, indent=2))

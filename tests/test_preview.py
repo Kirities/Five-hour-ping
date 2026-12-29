@@ -83,3 +83,35 @@ class PreviewTests(unittest.TestCase):
             "2026-01-05T21:00+08:00",
             "2026-01-06T02:00+08:00",
         ])
+
+    def test_reset_crosses_midnight(self):
+        result = build_request(None, "Asia/Singapore", now=NOW, reset="2026-12-31T23:59")
+        self.assertEqual(result["preview"][0], "2027-01-01T00:04+08:00")
+        self.assertEqual(result["preview"][1], "2027-01-01T05:04+08:00")
+
+    def test_reject_stale_or_conflicting_reset(self):
+        with self.assertRaises(ValueError):
+            build_request(None, "UTC", now=NOW, reset="2025-12-31T23:59")
+        with self.assertRaises(ValueError):
+            build_request("2026-01-02T10:00", "UTC", now=NOW, reset="2026-01-02T11:00")
+
+    def test_reset_margin_only_applies_to_first_run(self):
+        zone = "Asia/Singapore"
+        t = "2026-12-30T07:19"
+        planned = build_request(None, zone, now=NOW, reset=t)
+        self.assertEqual(planned["preview"], [
+            "2026-12-30T07:24+08:00",
+            "2026-12-30T12:24+08:00",
+            "2026-12-30T17:24+08:00",
+        ])
+        self.assertIn("INTERVAL=5", planned["request"]["schedule"])
+        explicit = build_request(t, zone, now=NOW)
+        self.assertEqual(explicit["preview"][0], t + "+08:00")
+
+    def test_reset_across_spring_forward(self):
+        r = build_request(None, "America/New_York", now=NOW, reset="2026-03-08T01:58")
+        self.assertEqual(r["preview"][0], "2026-03-08T03:03-04:00")
+
+    def test_reset_does_not_land_in_repeated_hour(self):
+        r = build_request(None, "America/New_York", now=NOW, reset="2026-11-01T00:58")
+        self.assertEqual(r["preview"][0], "2026-11-01T02:00-05:00")

@@ -8,28 +8,50 @@ on:
         type: string
 
 permissions:
-  contents: write
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag }}
 
 jobs:
-  package:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    env:
-      TAG: ${{ inputs.tag }}
     steps:
       - name: Validate tag
         run: '[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: refs/tags/${{ inputs.tag }}
           persist-credentials: false
-      - name: Test and archive
+      - name: Test and build
         run: |
-          python3 -B -m unittest discover -s tests -v
-          git archive --format=zip --output=five-hour-ping.zip HEAD:skills five-hour-ping
+          python3 -m unittest discover -s tests -v
+          python3 scripts/package.py
+          cd dist
           unzip -t five-hour-ping.zip
-          sha256sum five-hour-ping.zip > SHA256SUMS
-      - name: Attach to release
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  attach:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: release
+      - name: Attach files to draft
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" five-hour-ping.zip SHA256SUMS
+          GH_REPO: ${{ github.repository }}
+        run: |
+          test "$(gh release view "$TAG" --json isDraft -q .isDraft)" = true
+          gh release upload "$TAG" five-hour-ping.zip preview.html SHA256SUMS

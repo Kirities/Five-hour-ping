@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a scheduling, installation or preview problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Remove personal information and credentials. Follow SECURITY.md for sensitive reports."
+  - type: input
+    id: version
+    attributes:
+      label: Release and client
+      placeholder: "v1.2.0, Codex desktop on macOS"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For a timing issue, include an example time zone and local date.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Distinguish the planned run, actual run and any observed usage changes.
+    validations:
+      required: true

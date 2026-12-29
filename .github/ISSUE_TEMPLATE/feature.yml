@@ -1,0 +1,18 @@
+name: Feature request
+description: Propose an improvement to the setup or scheduling experience.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe a specific situation where the current flow gets in your way.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How should it work?
+      description: An example interaction or expected schedule is helpful.
+    validations:
+      required: true

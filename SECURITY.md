@@ -1,0 +1,21 @@
+# Security and privacy
+
+## Report a security issue
+
+Contact the maintainer privately using the public email on [Kirities’ GitHub profile](https://github.com/Kirities). Use the subject “Five Hour Ping security report” and include the release version, affected client, steps to reproduce, and potential impact. If there is no contact address, open an issue asking for a private contact channel without describing the vulnerability.
+
+Please keep sensitive details out of public issues and pull requests. Remove account IDs, private conversations, tokens and screenshots of account settings. Security fixes target the latest stable release.
+
+## What runs where
+
+| Component | What it can do |
+| --- | --- |
+| ChatGPT setup link | Sends the visible setup request to ChatGPT when opened or submitted, depending on your client. A recurring task can run overnight, consume allowance and send notifications. |
+| Codex skill | Instructs the host to look for a matching task, then create or update it on request. The host controls permissions and scheduling. |
+| Python preview and HTML demo | Calculate example times locally. Neither component signs in, makes network requests or creates a task. |
+
+No part of this project requires a password, API key, browser cookie or session token. A scheduled run asks only for the word `ping`. If you see unexpected actions, pause the task in your scheduler and inspect its saved prompt. Deleting the skill alone leaves the task in place.
+
+## Verify a release
+
+Download the files listed in `SHA256SUMS` and the checksum file from the [same release](https://github.com/Kirities/Five-hour-ping/releases). In that directory run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. A match detects corruption. It does not authenticate the publisher independently of GitHub.

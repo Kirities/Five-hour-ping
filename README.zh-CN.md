@@ -1,51 +1,112 @@
 # Five Hour Ping
 
-**每五小时，自动打个卡。** · [English](README.md)
+**让 ChatGPT 每隔 5 小时自动打一次卡。** 开启一次就够了。哪怕你关掉聊天窗口，它也会按时回复一条 `ping`。
 
-[**在 ChatGPT 开启每五小时一次的自动打卡 ↗**](https://chatgpt.com/?q=Set%20up%20an%20automatic%20task%20named%20Five%20Hour%20Ping%20in%20my%20account.%20Use%20my%20local%20time%20zone.%20Start%20in%20two%20minutes%20and%20repeat%20every%20five%20hours%2C%20including%20overnight.%20Each%20run%20should%20reply%20only%20with%20the%20word%20ping%2C%20without%20tools%20or%20explanations.%20Reuse%20an%20existing%20matching%20task%2C%20resuming%20it%20if%20paused.%20Do%20not%20create%20duplicates.%20Confirm%20the%20next%20run%20or%20tell%20me%20if%20scheduling%20is%20unavailable.) · [下载 Codex 技能包](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip)
+[**在 ChatGPT 开启自动打卡 ↗**](https://chatgpt.com/?q=Set%20up%20an%20automatic%20task%20named%20Five%20Hour%20Ping%20in%20my%20account.%20Use%20my%20local%20time%20zone.%20Start%20in%20two%20minutes%20and%20repeat%20every%20five%20hours%2C%20including%20overnight.%20Each%20run%20should%20reply%20only%20with%20the%20word%20ping%2C%20without%20tools%20or%20explanations.%20Reuse%20an%20existing%20matching%20task%2C%20resuming%20it%20if%20paused.%20Do%20not%20create%20duplicates.%20Confirm%20the%20next%20run%20or%20tell%20me%20if%20scheduling%20is%20unavailable.)　·　[下载 Codex 技能包](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip)　·　[English](README.md)
 
-第一个链接会带着完整的设置请求打开 ChatGPT。有的客户端会直接发送，有的需要点一下「发送」。看到任务卡片和下次运行时间，就可以关掉聊天窗口了。以后不用手动发消息。
+<p align="center">
+  <img src="docs/widget.png" width="720" alt="倒计时演示，距离上午 11 点的下一次打卡还有 3 小时 45 分钟">
+</p>
+<p align="center">
+  <a href="https://github.com/Kirities/Five-hour-ping/releases/latest/download/preview.html">下载离线演示</a> · 用 15 秒看完 5 小时的倒计时。
+</p>
 
-![早上 06:00 开始，之后依次为 11:00、16:00、21:00 和次日 02:00。](docs/timeline.svg)
+## 为什么要提前打卡？
 
-## 它会做什么
+假设你每天早上 9 点开始工作，所用套餐从第一条计入额度的消息开始计时。
 
-每隔五小时，定时任务只回复一个词 `ping`。设置请求会让助手使用你的本地时区，并优先复用已有任务。一天有 24 小时，所以每天打卡的时间会变化。早上 06:00 开启，第二天凌晨 02:00 也会运行。任务可能消耗额度或在夜间发通知。
-
-**能提前开始额度倒计时吗？** 取决于你的套餐、产品和实际模型。假设 06:00 的请求计入新的五小时窗口，即使你到 09:00 才开始工作，也可能在 11:00 迎来下一次刷新。有些纯文本回复不计入共享额度。收到 `ping` 只能证明任务执行了，实际重置时间以用量页为准。详见 [OpenAI 用量说明](https://developers.openai.com/codex/pricing/)。
-
-## 选择使用方式
-
-| 使用环境 | 操作 |
+| 第一条消息 | 五小时后 |
 | --- | --- |
-| 支持定时任务的 ChatGPT | 点上方开启链接即可，无需下载或配置 API 密钥。 |
-| 支持技能和原生定时任务的 Codex | 导入技能包并选择默认启动提示。委托助手安装时，可以一次说清「安装并启用 Five Hour Ping」。 |
-| 没有定时功能的客户端 | 可以离线预览时间。后台运行需要支持五小时间隔的调度器。 |
+| 早上 9 点，你开始工作 | 下午 2 点刷新 |
+| 早上 6 点，ChatGPT 自动打卡 | 上午 11 点刷新 |
 
-如果链接打开的是空白聊天，或客户端没有启动提示，可以复制下面这句话发送一次。
+这样一来，你工作两小时后就可能赶上下一轮额度。
 
-```text
-请在我的账号中开启名为 Five Hour Ping 的定时任务。用我的本地时区，从两分钟后开始，每隔五小时运行一次，包括夜间。每次只回复 ping，不用工具，不加解释。有相同任务就复用，暂停的就恢复，不要重复创建。告诉我下次运行时间，如果不支持定时请明确说明。
-```
+**关键在于这条 `ping` 算不算用量。** 不同套餐和模型的规则不同，有些简短回复根本不计入共享额度。Five Hour Ping 只能帮你定时打卡，无法提高上限，也不能保证提前刷新。实际时间以用量页为准。[查看 OpenAI 的说明](https://developers.openai.com/codex/pricing/)
 
-本地安装 Codex 技能时，将 ZIP 解压到 `~/.agents/skills/`，确认存在 `~/.agents/skills/five-hour-ping/SKILL.md`。只导入文件不会自动创建任务，删除技能也不会停止已经运行的任务。
+## 怎么用？
 
-## 管理任务
+### 用 ChatGPT
 
-在定时任务列表里可以暂停或恢复。技能还支持预览接下来三次时间、查运行记录、只试一次，或按用量页显示的时间调整下一次打卡。
+1. 点页面上方的**在 ChatGPT 开启自动打卡**。如果输入框里还有一段文字，点一下「发送」。
+2. 看到「下次运行时间」就设好了。现在可以关掉聊天窗口。
+
+默认两分钟后打第一次卡，往后每隔 5 小时一次。它会按你的本地时区安排，优先沿用已有的打卡任务。部分客户端打开链接就会发送设置请求。你的账号需要支持定时任务。
 
 <details>
-<summary>离线预览与测试</summary>
+<summary>点进去只有一个空白对话，怎么办？</summary>
 
-可选脚本需要 Python 3.9+ 和 IANA 时区数据库。它只输出调度参数和接下来三次本地时间，不联网，也不会创建任务。
+把下面这段话发给 ChatGPT 一次就行。
+
+```text
+请在我的账号里开启名为 Five Hour Ping 的定时任务。按我的本地时间，两分钟后开始，每五小时一次，夜里也照常运行。每次只回复 ping，不用工具，不加解释。如果已有相同任务就沿用，暂停了就恢复。请告诉我下次运行时间，如果不支持定时也请直说。
+```
+
+如果只收到一句回复，没有看到下次运行时间，先到定时任务列表里检查，避免重复开启。
+
+</details>
+
+### 用 Codex
+
+下载 [five-hour-ping.zip](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip)，导入技能后选择默认的启动提示。也可以一次告诉助手「帮我安装并开启 Five Hour Ping」。只把文件导入客户端，任务不会自己启动。
+
+手动安装时，把解压后的文件夹放进 `~/.agents/skills/`，确认路径为 `~/.agents/skills/five-hour-ping/SKILL.md`。如果客户端不支持每五小时一次的定时任务，你仍然可以用离线演示查看时间。
+
+## 半夜也会打卡吗？
+
+会。一天是 24 小时，不能被 5 整除，所以打卡时间每天都会往后移。假设周一早上 6 点开始，这三天的安排如下。
+
+| 日期 | 本地打卡时间 |
+| --- | --- |
+| 周一 | 06:00 · 11:00 · 16:00 · 21:00 |
+| 周二 | 02:00 · 07:00 · 12:00 · 17:00 · 22:00 |
+| 周三 | 03:00 · 08:00 · 13:00 · 18:00 · 23:00 |
+
+每次打卡都可能消耗额度或发出通知。**想停用时，在定时任务列表里找到 Five Hour Ping，点「暂停」或「删除」。** 单独删除技能不会停止已经安排好的任务。
+
+## 想先看看效果？
+
+下载 [preview.html](https://github.com/Kirities/Five-hour-ping/releases/latest/download/preview.html)，用浏览器打开。选一个时间，就能看到从那一刻开始的五次打卡。点播放，15 秒就能走完 5 小时。演示不联网，也不会操作你的账号。里面的暂停键只控制演示。
+
+## 常见问题
+
+<details>
+<summary>怎么判断提前打卡有没有用？</summary>
+
+选在上一轮额度已经结束、你还没开始用的时段试一次。打卡前后查看同一产品的用量页，中间先别发别的消息。如果早上 6 点打卡后，页面出现了上午 11 点左右的新重置时间，这次结果就支持提前起算。若已有一轮在计时，或同时有其他请求，就很难判断。Codex 用户可以查看[用量页](https://chatgpt.com/codex/settings/usage)。
+
+</details>
+
+<details>
+<summary>能自己选时间，或者只试一次吗？</summary>
+
+可以。比如「明早 6 点只试一次」或「把下一次打卡改到明早 6 点，之后还是每五小时一次」。已有任务可以直接改时间，不用再建一个。
+
+</details>
+
+<details>
+<summary>为什么消息晚到了，或者收到了两条？</summary>
+
+先查看实际运行时间、时区和任务数量。系统繁忙或夏令时切换都可能影响运行时间。如果有两条相同的任务，暂停多余的那条。对照用量时，请用实际运行时间。
+
+</details>
+
+<details>
+<summary>需要 API 密钥吗？电脑要一直开着吗？</summary>
+
+不需要 API 密钥。使用 ChatGPT 云端定时任务时，关掉电脑也能运行。使用本地调度工具时，电脑或应用可能需要保持开启。项目不会收集登录凭据，也不会自动读取你的用量页。
+
+</details>
+
+## 给开发者
+
+[技能指令](skills/five-hour-ping/SKILL.md)负责告诉助手如何管理任务。[Python 脚本](skills/five-hour-ping/scripts/preview.py)只输出任务配置和三个预计时间，不会替你创建任务。
 
 ```sh
 python3 skills/five-hour-ping/scripts/preview.py --zone Asia/Singapore
 python3 -m unittest discover -s tests -v
 ```
 
-默认从一到两分钟后的整分开始。加 `--start 2030-01-02T21:15` 可指定本地时间，加 `--once` 可预览单次试发。跨夏令时时请核对调度器显示的实际时间。
+使用 Python 3.9 或更新版本，并准备好 IANA 时区数据库。加 `--once` 可预览单次测试，加 `--start 2030-01-02T21:15` 可指定第一次打卡的时间。
 
-</details>
-
-[技能指令](skills/five-hour-ping/SKILL.md) · [版本与校验和](https://github.com/Kirities/Five-hour-ping/releases)
+[更新记录](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [安全与隐私](SECURITY.md) · [MIT 许可](LICENSE)

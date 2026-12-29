@@ -18,4 +18,12 @@ No part of this project requires a password, API key, browser cookie or session 
 
 ## Verify a release
 
-Download the files listed in `SHA256SUMS` and the checksum file from the [same release](https://github.com/Kirities/Five-hour-ping/releases). In that directory run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. A match detects corruption. It does not authenticate the publisher independently of GitHub.
+Save `SHA256SUMS` and the files it lists in one folder. Get them from the [same release](https://github.com/Kirities/Five-hour-ping/releases). Open a terminal in that folder.
+
+| System | Command |
+| --- | --- |
+| Linux | `sha256sum -c SHA256SUMS` |
+| macOS | `shasum -a 256 -c SHA256SUMS` |
+| Windows PowerShell | `Get-FileHash .\five-hour-ping.zip -Algorithm SHA256` |
+
+On Windows, compare the hash with the ZIP entry in `SHA256SUMS`. If a hash differs, discard the download. A matching hash detects corruption but cannot independently verify the publisher.

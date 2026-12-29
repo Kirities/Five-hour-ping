@@ -31,4 +31,6 @@ def build(output: Path) -> None:
 
 
 if __name__ == "__main__":
-    build(ROOT / "dist")
+    output = ROOT / "dist"
+    build(output)
+    print(f"Release files written to {output}")

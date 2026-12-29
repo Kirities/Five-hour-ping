@@ -14,7 +14,7 @@ Please keep sensitive details out of public issues and pull requests. Remove acc
 | Codex skill | Instructs the host to look for a matching task, then create or update it on request. The host controls permissions and scheduling. |
 | Python preview and HTML demo | Calculate example times locally. Neither component signs in, makes network requests or creates a task. |
 
-No part of this project requires a password, API key, browser cookie or session token. A scheduled run asks only for the word `ping`. If you see unexpected actions, pause the task in your scheduler and inspect its saved prompt. Deleting the skill alone leaves the task in place.
+No part of this project requires a password, API key, browser cookie or session token. A scheduled run requests one UTC clock reading and replies with a timestamp, or just `ping` if the clock is unavailable. It never needs your files or account settings. If you see unexpected actions, pause the task in your scheduler and inspect its saved prompt. Deleting the skill alone leaves the task in place.
 
 ## Verify a release
 

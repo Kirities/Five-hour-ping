@@ -1,8 +1,8 @@
 # Five Hour Ping
 
-**ChatGPT replies with `ping` every five hours.** You can close the chat after setup.
+**One automatic ping every five hours.** Set it up once, then close the chat.
 
-[**Start in ChatGPT ↗**](https://chatgpt.com/?q=Set%20up%20an%20automatic%20task%20named%20Five%20Hour%20Ping%20in%20my%20account.%20Use%20my%20local%20time%20zone.%20Start%20in%20two%20minutes%20and%20repeat%20every%20five%20hours%2C%20including%20overnight.%20Each%20run%20should%20reply%20only%20with%20the%20word%20ping%2C%20without%20tools%20or%20explanations.%20Reuse%20an%20existing%20matching%20task%2C%20resuming%20it%20if%20paused.%20Do%20not%20create%20duplicates.%20Confirm%20the%20next%20run%20or%20tell%20me%20if%20scheduling%20is%20unavailable.)　·　[Get the Codex skill](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip)　·　[Read in Chinese](README.zh-CN.md)
+[**Start in ChatGPT ↗**](https://chatgpt.com/?q=Set%20up%20an%20automatic%20task%20named%20Five%20Hour%20Ping%20in%20my%20account.%20Use%20my%20local%20time%20zone.%20Start%20in%20two%20minutes%20and%20repeat%20every%20five%20hours%2C%20including%20overnight.%20On%20each%20run%2C%20read%20UTC%20once%20with%20the%20clock%20tool%20and%20reply%20only%20with%20ping%20HH%3AMM%20UTC.%20If%20unavailable%2C%20reply%20only%20ping.%20No%20other%20tools%20or%20actions.%20Reuse%20an%20existing%20matching%20task%2C%20resuming%20it%20if%20paused.%20Do%20not%20create%20duplicates.%20Confirm%20the%20next%20run%20or%20tell%20me%20if%20scheduling%20is%20unavailable.)　·　[Get the Codex skill](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip)　·　[Read in Chinese](README.zh-CN.md)
 
 <p align="center">
   <img src="docs/widget.png" width="720" alt="Schedule demo showing three hours and 45 minutes until the next ping at 11 AM">
@@ -32,7 +32,7 @@ The link asks ChatGPT to start in two minutes, use your local time zone and reus
 Copy this into ChatGPT once.
 
 ```text
-Set up an automatic task named Five Hour Ping in my account. Use my local time zone. Start in two minutes and repeat every five hours, including overnight. Each run should reply only with the word ping, without tools or explanations. Reuse an existing matching task, resuming it if paused. Do not create duplicates. Confirm the next run or tell me if scheduling is unavailable.
+Set up an automatic task named Five Hour Ping in my account. Use my local time zone. Start in two minutes and repeat every five hours, including overnight. On each run, read UTC once with the clock tool and reply only with ping HH:MM UTC. If unavailable, reply only ping. No other tools or actions. Reuse an existing matching task, resuming it if paused. Do not create duplicates. Confirm the next run or tell me if scheduling is unavailable.
 ```
 
 If you only get a reply and no next run appears, check your scheduled tasks before trying again. A reply by itself does not confirm a saved schedule.
@@ -40,6 +40,12 @@ If you only get a reply and no next run appears, check your scheduled tasks befo
 </details>
 
 ### Codex
+
+**For a Codex five-hour window, start the task in Codex with the same subscription.** A regular ChatGPT reply can follow different usage rules.
+
+If your dashboard says “resets at 11:00,” tell the skill “Start after my 11:00 reset.” It schedules 11:05, 16:05 and 21:05. A short buffer allows for early starts. An explicit “start at 11:00” still means 11:00. The buffer applies only when setting the first run and cannot eliminate variation between runs.
+
+When a clock is available, the reply includes the UTC time, for example `ping 03:05 UTC`. This helps you compare the actual run with your dashboard. The clock cannot tell whether the ping counted.
 
 Download [five-hour-ping.zip](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip), import the skill, and choose its start prompt. If an assistant is handling setup, ask it to install and start Five Hour Ping in one step. Importing files alone leaves scheduling off.
 
@@ -100,7 +106,7 @@ python3 skills/five-hour-ping/scripts/preview.py --zone Asia/Singapore
 python3 -m unittest discover -s tests -v
 ```
 
-Use Python 3.9+ with IANA time zone data. Add `--once` to preview a test or `--start 2030-01-02T21:15` to set the first local time.
+Use Python 3.9+ with IANA time zone data. Add `--once` to preview a test or `--start 2030-01-02T21:15` to set the first local time. Use `--reset 2030-01-02T21:15` instead to preview a first run at 21:20.
 
 [Release notes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [MIT license](LICENSE)
 

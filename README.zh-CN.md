@@ -1,8 +1,8 @@
 # Five Hour Ping
 
-**让 ChatGPT 每隔 5 小时自动打卡。** 设置好就能关掉聊天窗口，之后它会自己回复 `ping`。
+**每隔 5 小时自动打卡一次。** 设置好就能关掉聊天窗口。
 
-[**在 ChatGPT 开启自动打卡 ↗**](https://chatgpt.com/?q=Set%20up%20an%20automatic%20task%20named%20Five%20Hour%20Ping%20in%20my%20account.%20Use%20my%20local%20time%20zone.%20Start%20in%20two%20minutes%20and%20repeat%20every%20five%20hours%2C%20including%20overnight.%20Each%20run%20should%20reply%20only%20with%20the%20word%20ping%2C%20without%20tools%20or%20explanations.%20Reuse%20an%20existing%20matching%20task%2C%20resuming%20it%20if%20paused.%20Do%20not%20create%20duplicates.%20Confirm%20the%20next%20run%20or%20tell%20me%20if%20scheduling%20is%20unavailable.)　·　[下载 Codex 技能包](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip)　·　[English](README.md)
+[**在 ChatGPT 开启自动打卡 ↗**](https://chatgpt.com/?q=Set%20up%20an%20automatic%20task%20named%20Five%20Hour%20Ping%20in%20my%20account.%20Use%20my%20local%20time%20zone.%20Start%20in%20two%20minutes%20and%20repeat%20every%20five%20hours%2C%20including%20overnight.%20On%20each%20run%2C%20read%20UTC%20once%20with%20the%20clock%20tool%20and%20reply%20only%20with%20ping%20HH%3AMM%20UTC.%20If%20unavailable%2C%20reply%20only%20ping.%20No%20other%20tools%20or%20actions.%20Reuse%20an%20existing%20matching%20task%2C%20resuming%20it%20if%20paused.%20Do%20not%20create%20duplicates.%20Confirm%20the%20next%20run%20or%20tell%20me%20if%20scheduling%20is%20unavailable.)　·　[下载 Codex 技能包](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip)　·　[English](README.md)
 
 <p align="center">
   <img src="docs/widget.png" width="720" alt="倒计时演示，距离上午 11 点的下一次打卡还有 3 小时 45 分钟">
@@ -39,7 +39,7 @@
 把下面这段话发给 ChatGPT 一次就行。
 
 ```text
-请在我的账号里开启名为 Five Hour Ping 的定时任务。按我的本地时间，两分钟后开始，每五小时一次，夜里也照常运行。每次只回复 ping，不用工具，不加解释。如果已有相同任务就沿用，暂停了就恢复。请告诉我下次运行时间，如果不支持定时也请直说。
+请在我的账号里开启名为 Five Hour Ping 的定时任务。按我的本地时间，两分钟后开始，每五小时一次，夜里也照常运行。每次只读取一次 UTC 时钟，回复 ping 和 UTC 时分。没有时钟就只回复 ping。不要用其他工具。如果已有相同任务就沿用，暂停了就恢复。请告诉我下次运行时间，如果不支持定时也请直说。
 ```
 
 如果只收到一句回复，没有看到下次运行时间，先到定时任务列表里检查，避免重复开启。
@@ -47,6 +47,12 @@
 </details>
 
 ### 用 Codex
+
+**想试 Codex 的五小时额度，直接在同一订阅的 Codex 里开启。** 普通 ChatGPT 消息的计量规则可能不同。
+
+假设用量页写着 11 点刷新，告诉助手「11 点刷新后开始打卡」。第一条会排在 11:05，接下来是 16:05、21:05。多留这 5 分钟，是因为任务有时会提前运行。如果你说「11 点开始」，就照常排在 11:00。只在安排第一条时留出这段余量，后面每次执行仍可能有偏差。
+
+能读取时钟时，消息会带上实际时间。比如 `ping 03:05 UTC` 对应北京时间 11:05。可以用它对照用量页，但单凭这条消息无法确认额度已起算。
 
 下载 [five-hour-ping.zip](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip)，导入技能后选择默认的启动提示。也可以一次告诉助手「帮我安装并开启 Five Hour Ping」。只把文件导入客户端，任务不会自己启动。
 
@@ -107,6 +113,6 @@ python3 skills/five-hour-ping/scripts/preview.py --zone Asia/Singapore
 python3 -m unittest discover -s tests -v
 ```
 
-使用 Python 3.9 或更新版本，并准备好 IANA 时区数据库。加 `--once` 可预览单次测试，加 `--start 2030-01-02T21:15` 可指定第一次打卡的时间。
+使用 Python 3.9 或更新版本，并准备好 IANA 时区数据库。加 `--once` 可预览单次测试，加 `--start 2030-01-02T21:15` 可指定第一次打卡的时间。换成 `--reset 2030-01-02T21:15` 则从 21:20 开始。
 
 [更新记录](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [安全与隐私](SECURITY.md) · [MIT 许可](LICENSE)

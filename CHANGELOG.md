@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0](https://github.com/Kirities/Five-hour-ping/releases/tag/v1.3.0) · 2026-12-29
+
+- Start five minutes after a known reset when requested. Explicit start times stay exact in the schedule.
+- Include the UTC time in a ping when the host offers a clock. This shows when a task ran, without inferring quota usage.
+- Keep one five-hour schedule. No additional service, polling or account access.
+
 ## [1.2.0](https://github.com/Kirities/Five-hour-ping/releases/tag/v1.2.0) · 2026-12-29
 
 - Open [preview.html](https://github.com/Kirities/Five-hour-ping/releases/download/v1.2.0/preview.html) offline to see five local ping times. Press play to watch five hours pass in 15 seconds.

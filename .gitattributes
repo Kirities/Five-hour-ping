@@ -1,3 +1,5 @@
 * text=auto eol=lf
+*.py diff=python
+*.md diff=markdown
 *.png binary
 *.zip binary

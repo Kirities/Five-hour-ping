@@ -24,7 +24,8 @@ jobs:
           docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$IMAGE" .
           docker run --rm --network none "$IMAGE" /app/preview.py --zone Asia/Singapore --start 2099-01-01T21:00 | grep -q '2099-01-02T02:00'
           docker run --name preview -d --read-only -p 127.0.0.1:8080:8080 "$IMAGE"
-          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8080/ | cmp docs/preview.html -
+          curl --retry 5 --retry-all-errors -fsS http://127.0.0.1:8080/ -o /tmp/preview.html
+          cmp docs/preview.html /tmp/preview.html
           docker stop preview
       - name: Push to GitHub Container Registry
         env:

@@ -1,6 +1,6 @@
 # Five Hour Ping
 
-**让 ChatGPT 每隔 5 小时自动打一次卡。** 开启一次就够了。哪怕你关掉聊天窗口，它也会按时回复一条 `ping`。
+**让 ChatGPT 每隔 5 小时自动打卡。** 设置好就能关掉聊天窗口，之后它会自己回复 `ping`。
 
 [**在 ChatGPT 开启自动打卡 ↗**](https://chatgpt.com/?q=Set%20up%20an%20automatic%20task%20named%20Five%20Hour%20Ping%20in%20my%20account.%20Use%20my%20local%20time%20zone.%20Start%20in%20two%20minutes%20and%20repeat%20every%20five%20hours%2C%20including%20overnight.%20Each%20run%20should%20reply%20only%20with%20the%20word%20ping%2C%20without%20tools%20or%20explanations.%20Reuse%20an%20existing%20matching%20task%2C%20resuming%20it%20if%20paused.%20Do%20not%20create%20duplicates.%20Confirm%20the%20next%20run%20or%20tell%20me%20if%20scheduling%20is%20unavailable.)　·　[下载 Codex 技能包](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip)　·　[English](README.md)
 
@@ -54,7 +54,7 @@
 
 ## 半夜也会打卡吗？
 
-会。一天是 24 小时，不能被 5 整除，所以打卡时间每天都会往后移。假设周一早上 6 点开始，这三天的安排如下。
+会。从周一早上 6 点开始，每隔 5 小时打一次卡，到了周二凌晨 2 点就会收到一条。前三天的时间是这样的。
 
 | 日期 | 本地打卡时间 |
 | --- | --- |

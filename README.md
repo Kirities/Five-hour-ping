@@ -1,6 +1,6 @@
 # Five Hour Ping
 
-**Have ChatGPT say `ping` every five hours, even when you’re away.** Set it up once, then close the chat.
+**ChatGPT replies with `ping` every five hours.** You can close the chat after setup.
 
 [**Start in ChatGPT ↗**](https://chatgpt.com/?q=Set%20up%20an%20automatic%20task%20named%20Five%20Hour%20Ping%20in%20my%20account.%20Use%20my%20local%20time%20zone.%20Start%20in%20two%20minutes%20and%20repeat%20every%20five%20hours%2C%20including%20overnight.%20Each%20run%20should%20reply%20only%20with%20the%20word%20ping%2C%20without%20tools%20or%20explanations.%20Reuse%20an%20existing%20matching%20task%2C%20resuming%20it%20if%20paused.%20Do%20not%20create%20duplicates.%20Confirm%20the%20next%20run%20or%20tell%20me%20if%20scheduling%20is%20unavailable.)　·　[Get the Codex skill](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip)　·　[Read in Chinese](README.zh-CN.md)
 
@@ -47,7 +47,7 @@ For a manual install, extract the folder into `~/.agents/skills/`. Check that th
 
 ## What happens overnight?
 
-A five-hour interval shifts by an hour each day. Here’s what a 6 AM start looks like in a time zone without a clock change.
+The interval stays at five hours, so Monday’s 6 AM ping becomes a 7 AM ping on Tuesday. Here’s what a 6 AM start looks like in a time zone without a clock change.
 
 | Day | Local ping times |
 | --- | --- |

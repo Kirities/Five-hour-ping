@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 212" width="880" height="212" role="img" aria-labelledby="title desc">
+  <title id="title">Five Hour Ping</title>
+  <desc id="desc">A ping every five hours, from 06:00 to 02:00 the following day.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="0">
+      <stop stop-color="#0c302f"/>
+      <stop offset="1" stop-color="#151b34"/>
+    </linearGradient>
+    <g id="tick" stroke="#81b9b5" stroke-width="2">
+      <path d="M34 -4v8 M68 -4v8 M102 -4v8 M136 -4v8"/>
+    </g>
+    <g id="pulse" fill="#83f4ce">
+      <circle r="14" opacity=".14"/>
+      <circle r="6"/>
+    </g>
+  </defs>
+  <rect width="880" height="212" rx="18" fill="url(#sky)"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#f5fffb">
+    <text x="48" y="59" font-size="34" font-weight="bold" letter-spacing="-1">Five Hour Ping</text>
+    <text x="831" y="55" text-anchor="end" font-size="14" letter-spacing="3" fill="#9ce6d5">EVERY 5 HOURS</text>
+  </g>
+  <g transform="translate(86 118)">
+    <path d="M-38 0h780" stroke="#47877e" stroke-width="2"/>
+    <use href="#tick"/><use href="#tick" x="170"/><use href="#tick" x="340"/><use href="#tick" x="510"/>
+    <circle r="23" fill="none" stroke="#83f4ce" opacity=".5"/>
+    <use href="#pulse"/><use href="#pulse" x="170"/><use href="#pulse" x="340"/>
+    <use href="#pulse" x="510"/><use href="#pulse" x="680"/>
+    <g fill="#e4f6fa" font-family="DejaVu Sans Mono, monospace" font-size="22" text-anchor="middle">
+      <text y="57">06:00</text><text x="170" y="57">11:00</text>
+      <text x="340" y="57">16:00</text><text x="510" y="57">21:00</text>
+      <text x="680" y="57">02:00</text>
+      <text x="731" y="47" font-size="14" fill="#83f4ce">+1</text>
+    </g>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 
 ## [1.2.0](https://github.com/Kirities/Five-hour-ping/releases/tag/v1.2.0) · 2026-12-29
 
-- Preview five local ping times and play a five-hour countdown in 15 seconds. The demo works offline.
+- Open [preview.html](https://github.com/Kirities/Five-hour-ping/releases/download/v1.2.0/preview.html) offline to see five local ping times. Press play to watch five hours pass in 15 seconds.
 - Find setup, overnight schedules, troubleshooting and stop instructions in the English and Simplified Chinese guides.
 - Include the MIT license in the skill ZIP. Release builds now produce the same bytes from the same files and include checksums for both downloads.
 - Test the schedule and package on Python 3.9, 3.12 and 3.14. Add contribution guidelines, security reporting instructions and issue forms.
@@ -18,4 +18,4 @@ Existing tasks keep their schedule. There is no need to start a second one.
 ## [1.0.0](https://github.com/Kirities/Five-hour-ping/releases/tag/v1.0.0) · 2026-12-29
 
 - Introduce recurring five-hour schedules, one-time tests, schedule adjustments, pause and resume controls.
-- Ship the first offline schedule preview and test suite.
+- Add a Python script to preview the next three pings offline.

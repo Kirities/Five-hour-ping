@@ -54,3 +54,24 @@ class PreviewTests(unittest.TestCase):
         result = build_request("2026-03-08T00:30", "America/New_York", now=NOW)
         self.assertEqual(result["preview"][1], "2026-03-08T06:30-04:00")
         self.assertIn("warning", result)
+
+    def test_default_activation(self):
+        now = datetime(2026, 1, 1, 15, 59, 40, tzinfo=timezone.utc)
+        result = build_request(None, "Asia/Singapore", now=now)
+        self.assertEqual(result["preview"], [
+            "2026-01-02T00:01+08:00",
+            "2026-01-02T05:01+08:00",
+            "2026-01-02T10:01+08:00",
+        ])
+        self.assertEqual(result["request"]["title"], "Five Hour Ping")
+        self.assertIn("RRULE:FREQ=HOURLY;INTERVAL=5", result["request"]["schedule"])
+
+    def test_default_at_fall_back(self):
+        now = datetime(2026, 11, 1, 5, 59, tzinfo=timezone.utc)
+        result = build_request(None, "America/New_York", now=now)
+        self.assertEqual(result["preview"][0], "2026-11-01T02:00-05:00")
+
+    def test_default_one_off(self):
+        result = build_request(None, "UTC", once=True, now=NOW)
+        self.assertNotIn("RRULE", result["request"]["schedule"])
+        self.assertEqual(len(result["preview"]), 1)

@@ -1,31 +1,31 @@
 ---
 name: five-hour-ping
-description: 在用户要求提前开启五小时额度窗口、定时发一句话或管理 Five Hour Ping 时使用。用原生定时任务试发一次或每五小时运行一次极短请求，也可预览、检查、校准、暂停或恢复。仅在用户明确要求时创建或修改任务。
+description: Set up or manage Five Hour Ping when a user wants an automatic ping every five hours. Use the native scheduler, infer the user's time zone and reuse an existing task. Also support previews, one-time tests, status checks, pauses, resumes and schedule adjustments.
 ---
 
 # Five Hour Ping
 
-让原生任务调度器按时执行一句请求。Skill 只负责配置和检查任务，退出后由调度器运行。
+## Start in one interaction
 
-## 选择操作
+When the user chooses the start prompt, asks to enable automatic pings, or asks to install and start the skill, finish setup in that turn. Do not require another message, a test run or a choice of start time. Use the user's language for the receipt.
 
-- **解释或预览**。只展示计划和接下来三个时间点。安装、讨论或查看状态均不触发试发。
-- **试一次**。按指定时间创建一次性任务。若用户只说“现在试一次”，用相对时间 1 分钟，并告知预计时间。不要顺带启用循环。
-- **开启**。按用户给出的首轮时间设定连续五小时间隔。若用户给出的是上一轮起点，先加五小时。若给的是下一次重置时间，则直接用该时间，除非用户另有要求。时间含义不清楚时先问清。不要假定现在恰好是重置点。
-- **查看、暂停、恢复、校准**。先查询原任务。校准时用用户给出的新首轮时间更新原任务，保持原有启停状态。到期的一次性任务不能当作循环任务恢复。
+A file import, a request to install only, an update, a preview, or a status question does not authorize a recurring task. Never schedule anything in response to a scheduled ping itself.
 
-明确目标是 ChatGPT 还是 Codex。若用户指定产品或模型而当前调度器无法确认匹配，说明限制，询问是否仍要在当前环境试运行。不要用 API 调用代替订阅内的请求。
+1. **Check existing tasks.** Use the native scheduler's private lookup, such as `automations.peek`. Match the title Five Hour Ping, five-hour cadence and ping-only purpose. Accept equivalent wording in any language, including version 1.0. Skip one-time tests. If an active task matches, report its next run and stop. If a matching task is paused and the user wants to start, resume it without changing its timing. Do not overwrite an unrelated task. Resolve conflicting candidates before writing. If lookup fails or a previous creation result is unknown, verify before retrying.
+2. **Choose the start.** Use the account's IANA time zone and current time. For a new task with no specific start, truncate the current time to the minute and add two minutes. Avoid ambiguous local times near daylight saving transitions. Do not assume the server's time zone. If the user specifies the first run or next reset, use that instant. If they give the previous window's start, add five hours. Ask only for genuinely missing or ambiguous information.
+3. **Schedule one task.** Use the native scheduler in the current account. Use the request below with `automations.create` or its equivalent. Do not substitute an external API call for a subscription request. If the user requires a specific model or product the scheduler cannot target, explain that limitation before proceeding.
+4. **Check the response.** Confirm the saved recurrence, enabled state and next run. Report the next local time and include the task card or link when available. Tell the user they need no further messages. Briefly mention that the task runs overnight, may use allowance or send notifications, and cannot guarantee a usage reset. Do not show raw configuration unless asked.
 
-## 配置原生任务
+## Scheduler request
 
-1. 读取用户个人时区与当前时间。使用 IANA 时区，不要拿服务器时区代替。根据日期、跨日和夏令时确定唯一的未来时刻。若时间缺失、有歧义或不存在，询问用户。预览时可给出明确标注的假设。
-2. 用 `automations.peek` 或等效查询查找标题、内容和周期都匹配的任务。有多个候选时先让用户选择。已启用且配置相同则直接展示下一次运行时间。用户要求开启且有匹配的暂停任务时，优先恢复该任务。已完成的单次试发不妨碍用户另约一次。查询失败或上一次创建结果未知时先核实，避免重复创建。
-3. 告知用户任务可能消耗额度、产生通知和夜间运行。定时运行是否计入目标额度取决于产品、套餐和实际模型。给用户试一次的选项。用户已明确要求直接开启时按要求执行。
-4. 调用原生 `automations.create` 或 `automations.update`。循环任务标题为 `Five Hour Ping`，单次标题为 `Five Hour Ping · Test`。固定使用 `timing_mode=exact_schedule`。若支持，创建时设 `thread_mode=existing_chat`，并传入用户的 `default_timezone`。任务正文只写下列一句，不要让每次运行再次调用本 Skill。
+- Title `Five Hour Ping`
+- Mode `exact_schedule`
+- Set `default_timezone` to the user's IANA zone. Prefer `thread_mode=existing_chat` when supported.
+- Use this exact task prompt, with no skill invocation or scheduling instructions.
 
-   > 只回复一个小写英文单词 ping。不要调用工具、读取文件、创建任务或附加解释。
+> Reply only with the lowercase word ping. Do not use tools, read files, create tasks or add explanations.
 
-5. 循环任务用下面的 VEVENT，替换时区和本地首轮时间。绝对时间的单次任务删去 RRULE。相对单次任务使用空的 `schedule` 和 `dtstart_offset_json`，例如 `{"minutes":1}`。不要将相对偏移用于循环任务。
+Use local time in the schedule. Replace both placeholders before submission.
 
 ```text
 BEGIN:VEVENT
@@ -34,17 +34,21 @@ RRULE:FREQ=HOURLY;INTERVAL=5
 END:VEVENT
 ```
 
-如有 Python 3.9+，可从技能目录运行下列命令生成绝对时间参数和三次本地预览。创建任务时仅提交返回的 `request` 字段。预览时不提交任何字段。单次试发加 `--once`。没有 Python 时可直接按模板配置。
+The optional offline helper builds the same request and previews its first three occurrences. Run it from the skill directory with the user's zone. Add `--start YYYY-MM-DDTHH:MM` for a custom start or `--once` for a one-time test. Submit only the `request` object when creating a task. Never submit a preview.
 
 ```sh
-python3 scripts/preview.py --zone Asia/Shanghai --start 2030-01-02T06:00
+python3 scripts/preview.py --zone Asia/Singapore
 ```
 
-6. 暂停或恢复只更新对应任务 ID 的 `is_enabled`，保留原计划。若工具要求完整参数，带上原计划和时间模式。更新失败时不要复制任务。没有调度器或不支持五小时间隔时，交付配置并明确说明未启用，不能用每天固定几个整点替代。无需在会话内等待或轮询。
-7. 对照返回的状态、计划和下一次运行时间确认结果，给出任务链接或 ID。查询执行记录时区分计划时间、实际开始、成功和失败。若遇到额度限制，报告失败，不补发或密集重试。
+If the host cannot schedule an hourly interval of five, report that automatic pings are off. Fixed daily times break the interval across midnight. Do not wait in the conversation, start a background process, or create several tasks to simulate a scheduler.
 
-## 验证倒计时
+## Manage an existing setup
 
-建议选上个窗口已结束、尚未发出下一条计量请求的时段试一次。试发前后查看同一个账号、同一产品的用量页，期间避免其他请求。若出现与实际运行时间相差约五小时的新重置时间，说明本次观察支持这一假设。已有窗口、其他并发使用或页面没有提供数据时，结论是“无法确认”。收到 ping 只能确认任务执行了。不要宣称提高上限或保证自动起算。
+- **Preview or status.** Show the next three projected times or the recorded run state. Distinguish scheduled, started, completed and failed runs. Do not infer success from the next scheduled time.
+- **One-time test.** Title it `Five Hour Ping · Test`. For an absolute start omit RRULE. For a test now, use an empty schedule and `dtstart_offset_json` of `{"minutes":1}` with exact scheduling. Do not start a recurring task.
+- **Pause or resume.** Update only `is_enabled` on the matching task ID. Preserve timing and content. Do not revive a finished test.
+- **Adjust timing.** Update the existing schedule and preserve its enabled state. Do not duplicate a task after an error or retry rapidly after a usage limit.
 
-若实际重置点偏移，应以用量页为准，按用户要求重新校准。不要自行更换模型、延长任务或创建第二个循环。
+## What a ping proves
+
+A completed ping confirms execution. It does not prove that a particular usage window started. For an optional check, compare the same product's usage display before and after a ping when the old window has ended and no other requests intervene. A new reset time about five hours after the actual run supports the hypothesis. Missing data, other activity or an existing window make the result inconclusive. Never claim to increase limits or guarantee a reset.

@@ -1,57 +1,53 @@
 # Five Hour Ping
 
-指定第一次运行的时间，之后每隔五小时，让原生定时任务执行一句请求，只回复 `ping`。
+**One ping. Every five hours.** · [Read in Chinese](README.zh-CN.md)
 
-![从早上 06:00 开始，每五小时一次，依次是 11:00、16:00、21:00、次日 02:00](docs/timeline.svg)
+[**Start automatic pings in ChatGPT ↗**](https://chatgpt.com/?q=Set%20up%20an%20automatic%20task%20named%20Five%20Hour%20Ping%20in%20my%20account.%20Use%20my%20local%20time%20zone.%20Start%20in%20two%20minutes%20and%20repeat%20every%20five%20hours%2C%20including%20overnight.%20Each%20run%20should%20reply%20only%20with%20the%20word%20ping%2C%20without%20tools%20or%20explanations.%20Reuse%20an%20existing%20matching%20task%2C%20resuming%20it%20if%20paused.%20Do%20not%20create%20duplicates.%20Confirm%20the%20next%20run%20or%20tell%20me%20if%20scheduling%20is%20unavailable.) · [Download the Codex skill](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip)
 
-[下载 Skill](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip) · [查看技能指令](skills/five-hour-ping/SKILL.md) · [版本说明](https://github.com/Kirities/Five-hour-ping/releases)
+The first link opens ChatGPT with a request to set up a recurring task. Depending on your client, it may send immediately or wait for you to press **Send**. Look for a confirmed next run. Once scheduled, you can close the chat.
 
-假设你 09:00 开工。如果你的套餐从第一条计入用量的请求开始计时，而且 06:00 的定时请求也计入同一个窗口，那么下一次重置就可能在 11:00。等到 09:00 才发第一条，重置时间则可能是 14:00。
+![A five-hour schedule starting at 06:00 continues at 11:00, 16:00, 21:00 and 02:00 the next day.](docs/timeline.svg)
 
-**先试一次，看看你的账号是否适用。** 收到 `ping` 只能说明任务执行成功。部分套餐的 Instant 纯文本回复不计入共享额度，其他产品或模型也可能有独立的计量规则。详见 [OpenAI 用量说明](https://developers.openai.com/codex/pricing/)。
+## How it works
 
-## 安装与试用
+ChatGPT runs a short request on your schedule. Each run replies with one word, `ping`. The setup request asks ChatGPT to reuse an existing task and use your local time zone. You can pause it in your scheduled tasks.
 
-1. 下载上方的 ZIP。支持导入 Skill 的客户端可直接导入。使用 Codex 本地目录时，把解压后的 `five-hour-ping` 文件夹放进 `~/.agents/skills/`，确认其中有 `SKILL.md`。
-2. 在支持原生定时任务的会话中，用下面的话安排一次测试。选一个旧窗口已经结束、你还没有开始工作的时间。
-3. 试发前后查看同一账号、同一产品的重置时间。期间避免发送其他请求。Codex 用户可以打开[用量页](https://chatgpt.com/codex/settings/usage)。
+A day is 24 hours long, so the times shift each day. A 06:00 start leads to a 02:00 ping the next morning. Runs can send notifications and use your allowance, including overnight.
+
+**Does it start a usage window?** That depends on your plan, product and model. For example, if a qualifying request at 06:00 starts a five-hour window, the next reset could be at 11:00 even if you start work at 09:00. Some text replies do not count toward shared usage. A successful ping confirms the task ran. Only your usage display can show whether the reset time changed. See [OpenAI's usage guidance](https://developers.openai.com/codex/pricing/).
+
+## Pick your setup
+
+| Where you work | What to do |
+| --- | --- |
+| ChatGPT with scheduled tasks | Use the start link above. No ZIP or API key needed. |
+| Codex with skills and native scheduling | [Download the skill](https://github.com/Kirities/Five-hour-ping/releases/latest/download/five-hour-ping.zip). Import it and choose its start prompt. If an assistant handles installation, ask it to install and start in the same request. |
+| A client without a scheduler | Use the offline preview below. Background runs require a scheduler that supports a five-hour interval. |
+
+If the link opens an empty chat or your client has no start prompt, copy this request once.
 
 ```text
-$five-hour-ping 明早 06:00 按我的本地时间试发一次，不要开启循环。
+Set up an automatic task named Five Hour Ping in my account. Use my local time zone. Start in two minutes and repeat every five hours, including overnight. Each run should reply only with the word ping, without tools or explanations. Reuse an existing matching task, resuming it if paused. Do not create duplicates. Confirm the next run or tell me if scheduling is unavailable.
 ```
 
-如果 06:00 试发后页面出现约 11:00 的新重置时间，这次结果支持提前起算的假设。若页面没有显示新时间，或当时已有活跃窗口，暂时无法判断。没有观察到效果时，建议先不开循环。
+For a local Codex install, extract the ZIP into `~/.agents/skills/` so that `five-hour-ping/SKILL.md` sits directly inside that directory. Importing files alone does not schedule a task. Removing them does not stop an existing one.
 
-## 常用指令
+## Manage the task
 
-| 目的 | 可以直接发送 |
-| --- | --- |
-| 预览 | `$five-hour-ping 从今晚 21:15 起预览三次，先不启用。` |
-| 开启 | `$five-hour-ping 从明早 06:00 开始，每隔五小时运行一次。` |
-| 检查 | `$five-hour-ping 查最近一次实际运行时间和下次计划时间。` |
-| 校准 | `$five-hour-ping 用量页显示今天 16:08 重置，把下一次改到 16:09，之后仍每五小时一次。` |
-| 暂停或恢复 | `$five-hour-ping 暂停循环。` 或 `$five-hour-ping 恢复循环。` |
+Use the task controls to pause or resume. If you use the skill, you can also ask it to preview the next three times, check the last run, schedule a single test or move the next ping. To adjust for a delayed run, use the time shown by your usage dashboard.
 
-五小时不能整除一天。从 06:00 开始，第二天会在 02:00、07:00、12:00 等时间运行。任务可能在夜里发通知，也可能消耗额度。暂停请操作已创建的任务，删除 Skill 不会自动停止调度。
+<details>
+<summary>Offline preview and tests</summary>
 
-## 工作原理与限制
-
-- Skill 负责创建和管理任务。调度器按计划执行请求，运行时无需重新加载 Skill。安装本身不会启动任务。
-- 它不读取账号凭据，不调用计费 API，也不自动探测重置时间。服务延迟、夏令时或手动使用都可能使计划偏离实际窗口。
-- 宿主需要支持 Skill 和每五小时一次的原生调度。若只支持普通聊天，仍可预览时间，但不能在后台运行。此项目不改变套餐上限，也不保证任务使用某个指定模型。
-
-### 离线预览
-
-可选脚本只生成任务参数和预计时间，不联网，不提交任务。需要 Python 3.9+ 和 IANA 时区数据库。从仓库根目录运行以下命令，日期可自行替换。加 `--once` 可预览单次测试。
+The optional helper uses Python 3.9+ and the IANA time zone database. It prints a scheduler request and the next three local times. It makes no network calls and never creates a task.
 
 ```sh
-python3 skills/five-hour-ping/scripts/preview.py --zone Asia/Shanghai --start 2030-01-02T21:15
+python3 skills/five-hour-ping/scripts/preview.py --zone Asia/Singapore
+python3 -m unittest discover -s tests -v
 ```
 
-```text
-2030-01-02T21:15+08:00
-2030-01-03T02:15+08:00
-2030-01-03T07:15+08:00
-```
+Omit `--start` to begin at the next full minute at least a minute away. Use `--start 2030-01-02T21:15` to choose a local start or `--once` for a single test. A clock change can affect the scheduler's actual times.
 
-执行 `python3 -m unittest discover -s tests -v` 运行离线测试。测试覆盖任务参数和时间计算，无法验证账号计量行为。
+</details>
+
+[Skill instructions](skills/five-hour-ping/SKILL.md) · [Releases and checksums](https://github.com/Kirities/Five-hour-ping/releases)
